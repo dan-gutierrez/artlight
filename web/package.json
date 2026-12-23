@@ -1,0 +1,29 @@
+{
+  "name": "artlight",
+  "version": "0.1.0",
+  "description": "Lights a page from any picture: a grid of light that a picture throws on the page behind it.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "dev": "vite --config demo/vite.config.ts",
+    "build": "tsc -p tsconfig.json && vite build --config demo/vite.config.ts && vite build --config vite.lib.config.ts",
+    "test": "vitest run --config test/vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.2"
+  }
+}

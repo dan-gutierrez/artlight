@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>ArtLight: lights a page from any picture</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='34%25' cy='32%25' r='72%25'%3E%3Cstop offset='0' stop-color='%23fff3cf'/%3E%3Cstop offset='.38' stop-color='%23ffb35c'/%3E%3Cstop offset='.72' stop-color='%23e2402c'/%3E%3Cstop offset='1' stop-color='%236b1a3a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='16' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wash" aria-hidden="true">
+    <div class="wash-light" id="light"></div>
+    <div class="wash-grain"></div>
+  </div>
+
+  <main class="stage">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-name">ArtLight</span>
+      </div>
+      <p class="privacy">
+        Everything runs in this browser tab. Your picture is never uploaded.
+      </p>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Lights a page from any picture</p>
+      <h1>Drop a picture.<br /><span class="thin">The page takes its light.</span></h1>
+      <p class="lede">
+        A poster, an album cover, a photo. ArtLight reads its colours and paints
+        the light it would throw on a page, warm and cool where the picture is,
+        dark where it is dark. A small library with no dependencies.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Picture and controls">
+      <div class="picture-column">
+        <div class="picture-frame">
+          <canvas id="picture" width="720" height="720" role="img"
+                  aria-label="The chosen picture"></canvas>
+          <div class="dropping" id="dropping" aria-hidden="true">
+            <span>Drop to light the page</span>
+          </div>
+        </div>
+        <div class="picture-meta">
+          <span id="picture-name">Ember Dusk</span>
+          <button type="button" class="ghost" id="pick">Choose a picture</button>
+          <input type="file" id="file" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label for="position">Where the picture hangs</label>
+          <div class="range-row">
+            <input type="range" id="position" min="0" max="100" value="35" step="1"
+                   aria-describedby="position-hint" />
+            <output for="position" id="position-out">35%</output>
+          </div>
+          <p class="hint" id="position-hint">
+            Move the picture's position on the page and the light follows it.
+          </p>
+        </div>
+
+        <div class="control">
+          <span class="label">Text on the page</span>
+          <div class="segmented" role="radiogroup" aria-label="Text shade">
+            <button type="button" role="radio" aria-checked="true" id="light-text">Light text</button>
+            <button type="button" role="radio" aria-checked="false" id="dark-text">Dark text</button>
+          </div>
+          <p class="hint" id="text-hint">
+            The page samples its own light and picks a shade that stays readable
+            (at least 4.5:1), or switches if the picture would make it hard to read.
+          </p>
+        </div>
+
+        <div class="control">
+          <span class="label">Poster</span>
+          <div class="strip" id="strip" role="list" aria-label="Poster strip"></div>
+        </div>
+
+        <div class="control actions">
+          <button type="button" class="primary" id="copy">Copy code</button>
+          <span class="copy-state" id="copy-state" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="example" aria-label="Code example">
+      <div class="example-head">
+        <h2>The code it copies</h2>
+        <p>
+          Save the picture as <code>picture.png</code> next to your page. The
+          snippet reads the picture, paints the light on a canvas behind your
+          content, and works offline.
+        </p>
+      </div>
+      <pre tabindex="0" aria-label="Example code"><code id="code-sample"></code></pre>
+    </section>
+
+    <footer class="foot">
+      <p>
+        ArtLight is MIT licensed. The light is computed in your browser from
+        the picture's pixels: no server, no upload, no network. The page keeps
+        nothing after you close it.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
