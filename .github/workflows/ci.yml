@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test
-        run: swift test
+        run: swift test -c release -Xswiftc -enable-testing
 
   web:
     name: Web (Linux)
