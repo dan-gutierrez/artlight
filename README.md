@@ -2,6 +2,8 @@
 
 ArtLight lights a whole page from any picture: a poster, an album cover, a photo.
 
+**[Try it in your browser](https://dan-gutierrez.github.io/artlight/)**
+
 ![demo](docs/demo.png)
 
 ## What it does
@@ -33,11 +35,18 @@ Swift, with Swift Package Manager:
 .package(url: "https://github.com/dan-gutierrez/artlight.git", from: "0.1.0")
 ```
 
-Web, with npm:
+Web, from a clone of the repository (the package is not on npm):
 
 ```
-npm install artlight
+git clone https://github.com/dan-gutierrez/artlight.git
+cd artlight/web
+npm ci
+npm run build
 ```
+
+That writes the library to `web/dist/index.js` with its types in
+`web/dist/index.d.ts`. Import from that file, or install the folder into your
+own project with `npm install ../artlight/web` (build it first).
 
 Or copy `web/src/index.ts` into your project. It has no dependencies.
 

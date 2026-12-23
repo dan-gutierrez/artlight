@@ -518,6 +518,13 @@ code {
 }
 
 .foot p { margin: 0; }
+.foot .foot-link { margin-top: 8px; }
+.foot-link a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.foot-link a:hover { color: var(--ink); }
 
 /* Phone */
 @media (max-width: 860px) {

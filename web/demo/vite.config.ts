@@ -7,6 +7,7 @@ const webDir = fileURLToPath(new URL("..", import.meta.url));
 export default defineConfig({
   root: demoDir,
   base: "./",
+  publicDir: fileURLToPath(new URL("./public", import.meta.url)),
   build: {
     outDir: fileURLToPath(new URL("../dist-demo", import.meta.url)),
     emptyOutDir: true,
