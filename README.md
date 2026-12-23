@@ -30,7 +30,7 @@ You get three things:
 Swift, with Swift Package Manager:
 
 ```swift
-.package(url: "https://github.com/danguez4065-oss/artlight.git", from: "0.1.0")
+.package(url: "https://github.com/dan-gutierrez/artlight.git", from: "0.1.0")
 ```
 
 Web, with npm:
